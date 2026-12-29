@@ -1,0 +1,313 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.21.20" creationDateTime="2026-09-01T15:40:24.6208577" />
+  <contentHeader name="Main" modificationDateTime="2026-09-01T15:40:24.6208577">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_SignalTowerManagement" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="i_bSafetyconditions">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">安全条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bGreenLight">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">緑点灯条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bGreenBlink">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">緑点滅条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bYellowLight">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">黄色点灯条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bYellowBlink">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">黄色滅条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bRedLight">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">赤色点灯条件</xhtml>
+              </documentation>
+            </variable>
+            <variable name="i_bRedBlink">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">赤色滅条件</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_SignalTowerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//点灯条件
+	i_bGreenLight :BOOL;//緑点灯条件
+	i_bGreenBlink :BOOL;//緑点滅条件
+	i_bYellowLight :BOOL;//黄色点灯条件
+	i_bYellowBlink :BOOL;//黄色滅条件
+	i_bRedLight :BOOL;//赤色点灯条件
+	i_bRedBlink :BOOL;//赤色滅条件
+	
+END_VAR
+VAR_OUTPUT
+	o_bSignalTower_Green :BOOL;//シグナルランプ緑
+	o_bSignalTower_Yellow :BOOL;//シグナルランプ黄
+	o_bSignalTower_Red :BOOL;//シグナルランプ赤	
+END_VAR
+VAR
+	PulseTimer_function : TON;//点滅時間のタイマー
+	PulseFlag : BOOL;//シグナルタワー点滅フラグ
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="o_bSignalTower_Green">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">シグナルランプ緑</xhtml>
+              </documentation>
+            </variable>
+            <variable name="o_bSignalTower_Yellow">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">シグナルランプ黄</xhtml>
+              </documentation>
+            </variable>
+            <variable name="o_bSignalTower_Red">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">シグナルランプ赤	</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_SignalTowerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//点灯条件
+	i_bGreenLight :BOOL;//緑点灯条件
+	i_bGreenBlink :BOOL;//緑点滅条件
+	i_bYellowLight :BOOL;//黄色点灯条件
+	i_bYellowBlink :BOOL;//黄色滅条件
+	i_bRedLight :BOOL;//赤色点灯条件
+	i_bRedBlink :BOOL;//赤色滅条件
+	
+END_VAR
+VAR_OUTPUT
+	o_bSignalTower_Green :BOOL;//シグナルランプ緑
+	o_bSignalTower_Yellow :BOOL;//シグナルランプ黄
+	o_bSignalTower_Red :BOOL;//シグナルランプ赤	
+END_VAR
+VAR
+	PulseTimer_function : TON;//点滅時間のタイマー
+	PulseFlag : BOOL;//シグナルタワー点滅フラグ
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+          <localVars>
+            <variable name="PulseTimer_function">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">点滅時間のタイマー</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PulseFlag">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">シグナルタワー点滅フラグ</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_SignalTowerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//点灯条件
+	i_bGreenLight :BOOL;//緑点灯条件
+	i_bGreenBlink :BOOL;//緑点滅条件
+	i_bYellowLight :BOOL;//黄色点灯条件
+	i_bYellowBlink :BOOL;//黄色滅条件
+	i_bRedLight :BOOL;//赤色点灯条件
+	i_bRedBlink :BOOL;//赤色滅条件
+	
+END_VAR
+VAR_OUTPUT
+	o_bSignalTower_Green :BOOL;//シグナルランプ緑
+	o_bSignalTower_Yellow :BOOL;//シグナルランプ黄
+	o_bSignalTower_Red :BOOL;//シグナルランプ赤	
+END_VAR
+VAR
+	PulseTimer_function : TON;//点滅時間のタイマー
+	PulseFlag : BOOL;//シグナルタワー点滅フラグ
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(*
+	題名：FB_シグナルタワー設定
+	内容：シグナルタワー表示に関する設定の管理
+*)
+
+(*
+	シグナルタワー点滅時間
+*)
+//１秒経つとTrueになるタイマー関数
+PulseTimer_function(IN := TRUE, PT := T#1S);
+IF PulseTimer_function.Q THEN
+	//論理を反転させる
+	PulseFlag := NOT PulseFlag;
+    PulseTimer_function(IN := FALSE); // タイマーをリセット
+END_IF
+
+(*
+	シグナルタワー点灯/点滅処理
+*)
+IF i_bSafetyconditions THEN
+	//緑点灯
+	IF i_bGreenLight AND NOT i_bGreenBlink THEN
+		o_bSignalTower_Green := TRUE;
+	//緑点滅_1秒ごとに点滅
+	ELSIF i_bGreenBlink AND PulseFlag	THEN
+		o_bSignalTower_Green := TRUE;
+	ELSE
+		o_bSignalTower_Green := FALSE;
+	END_IF
+	
+	//黄色点灯
+	IF i_bYellowLight AND NOT i_bYellowBlink THEN
+		o_bSignalTower_Yellow := TRUE;		
+	//黄色点滅_1秒ごとに点滅
+	ELSIF i_bYellowBlink AND PulseFlag THEN
+		o_bSignalTower_Yellow := TRUE;
+	ELSE
+		o_bSignalTower_Yellow := FALSE;
+	END_IF
+
+	//赤色点灯
+	IF i_bRedLight AND NOT i_bRedBlink THEN
+		o_bSignalTower_Red := TRUE;		
+	//赤色点滅_1秒ごとに点滅
+	ELSIF i_bRedBlink AND PulseFlag THEN
+		o_bSignalTower_Red := TRUE;
+	ELSE
+		o_bSignalTower_Red := FALSE;
+	END_IF
+	
+END_IF</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_SignalTowerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//点灯条件
+	i_bGreenLight :BOOL;//緑点灯条件
+	i_bGreenBlink :BOOL;//緑点滅条件
+	i_bYellowLight :BOOL;//黄色点灯条件
+	i_bYellowBlink :BOOL;//黄色滅条件
+	i_bRedLight :BOOL;//赤色点灯条件
+	i_bRedBlink :BOOL;//赤色滅条件
+	
+END_VAR
+VAR_OUTPUT
+	o_bSignalTower_Green :BOOL;//シグナルランプ緑
+	o_bSignalTower_Yellow :BOOL;//シグナルランプ黄
+	o_bSignalTower_Red :BOOL;//シグナルランプ赤	
+END_VAR
+VAR
+	PulseTimer_function : TON;//点滅時間のタイマー
+	PulseFlag : BOOL;//シグナルタワー点滅フラグ
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>58f8adb3-d430-4280-8c5e-955172f09a2b</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="FB_SignalTowerManagement" ObjectId="58f8adb3-d430-4280-8c5e-955172f09a2b" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

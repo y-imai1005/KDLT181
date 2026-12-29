@@ -1,0 +1,11 @@
+{
+    "Conveyor": {
+        "OnOff": true,
+        "Speed": 300
+    },
+
+    "Servo": {
+        "Speed": 500,
+        "Accel": 1000
+    }
+}

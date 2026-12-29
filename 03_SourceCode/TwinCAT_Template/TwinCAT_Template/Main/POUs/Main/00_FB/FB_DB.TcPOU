@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_DB" Id="{56b354a7-58c4-43af-bff9-66e10f4e340c}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_DB
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	fbJsonFile_Para : FB_JsonFile_Para;
+	bExecute_Para: BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//Jsonファイル設定読み込み
+//Parameter.json読み込み
+//例)C:\ProgramData\Beckhoff\TwinCAT\3.1\Boot\Config 配下
+fbJsonFile_Para(inbExecute := bExecute_Para);
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

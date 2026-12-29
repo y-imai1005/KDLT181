@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_SignalTower_Output" Id="{00cc6f7e-861c-4b29-9d84-ded0012d8355}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_SignalTower_Output
+VAR_INPUT
+	i_bSignalTower_Green : BOOL;
+	i_bSignalTower_Yellow : BOOL;
+	i_bSignalTower_Red : BOOL;
+	i_bBuzzer_flag : BOOL;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+//Output変数
+
+
+//シグナルランプ表示
+GVL_SignalTower.g_OUT_PatrolLight_Green := i_bSignalTower_Green;//シグナルタワー緑
+GVL_SignalTower.g_OUT_PatrolLight_Yellow := i_bSignalTower_Yellow;//シグナルタワー黄
+GVL_SignalTower.g_OUT_PatrolLight_Red := i_bSignalTower_Red;//シグナルタワー赤
+
+//ブザー出力
+GVL_SignalTower.g_OUT_PatrolLight_Buzzer := i_bBuzzer_flag;//ブザーフラグ
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

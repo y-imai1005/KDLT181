@@ -1,0 +1,66 @@
+@startuml state
+
+title [DES-XXX] 装置状態遷移図
+
+state "Init"      as S0
+state "Wait"      as S1 #Cornsilk
+state "Run"       as S2 #LightBlue
+state "Error"     as S3 #Tomato
+state "Emergency" as S4 #Red
+
+note right of S0
+名称=初期化
+状態番号=S0
+end note
+
+note right of S1
+名称=待機
+状態番号=S1
+出力=g_wait_mode
+end note
+
+note right of S2
+名称=運転中
+状態番号=S2
+出力=g_run_mode
+end note
+
+note right of S3
+名称=異常
+状態番号=S3
+出力=g_alarm
+end note
+
+note right of S4
+名称=非常停止
+状態番号=S4
+出力=g_emergency
+end note
+
+[*] --> S0 : power_on
+
+S0 --> S1 : E2\n条件=t_init_complete
+
+S1 --> S2 : E3\n条件=g_auto_start
+
+S2 --> S1 : E5\n条件=g_cycle_stop
+
+S3 --> S1 : E4\n条件=g_alarm_reset
+S4 --> S1 : E4\n条件=g_alarm_reset
+
+S1 --> S3 : E1\n条件=g_error
+
+S1 --> S4 : E0\n条件=x_emergency
+S2 --> S4 : E0\n条件=x_emergency
+S3 --> S4 : E0\n条件=x_emergency
+
+legend right
+E0=非常停止
+E1=エラー
+E2=初期化完了
+E3=自動起動開始
+E4=異常リセット
+E5=サイクル停止
+endlegend
+
+@enduml

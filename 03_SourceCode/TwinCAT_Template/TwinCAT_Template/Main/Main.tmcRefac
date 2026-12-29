@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Refactors>
+  <Renames>
+    <RenamedType>
+      <Type guid="68db3b8f-ed7c-4a7e-9ab3-b80755ba9c40">FB_JSONFILE</Type>
+      <From>FB_JsonFileRead</From>
+      <To>FB_JsonFile_Para</To>
+    </RenamedType>
+  </Renames>
+</Refactors>

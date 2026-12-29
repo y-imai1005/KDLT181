@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+  <DUT Name="ST_ErrorList" Id="{1818e6cb-e4ad-4236-8fcc-918bb6afe851}">
+    <Declaration><![CDATA[TYPE ST_ErrorList :
+STRUCT
+    nID       : UINT;
+    sMessage    : WSTRING(INT#250);//エラー名称
+    sCause   : WSTRING(INT#250);//エラー原因
+    sRestoration   : WSTRING(INT#250);//エラー復旧内容
+	sType : EN_ErrorType;//エラー種類
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

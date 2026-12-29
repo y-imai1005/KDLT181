@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_Config" Id="{80c59c7c-3dbf-44c3-8c70-c5f9ecf1d3fc}">
+    <Declaration><![CDATA[TYPE ST_Config :
+STRUCT
+    Conveyor : ST_Conveyor;
+	Servo : ST_Servo;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

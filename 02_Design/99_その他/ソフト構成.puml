@@ -1,0 +1,36 @@
+@startuml soft
+
+top to bottom direction
+
+node "main" {
+
+    frame "IN" {
+        artifact "Input Mapping\n(IO→内部変数)"
+    }
+
+    frame "OUT" {
+        artifact "Output Mapping\n(内部変数→IO)"
+    }
+
+    frame "ERROR" {
+        artifact "Error Collect\n& Alarm"
+    }
+
+    frame "System" {
+        artifact "System Control\n(Mode, Init)"
+    }
+
+    frame "State" {
+        artifact "State Manager\n(装置状態)"
+    }
+
+    frame "sequence" {
+        artifact "Sequence Control\n(歩進処理)"
+    }
+
+    frame "device" {
+        artifact "Device FBs\n(Actuator)"
+    }
+
+}
+@enduml

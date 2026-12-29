@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_System" Id="{8c8c1388-ac68-45a4-a70e-c61400f9fa33}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_System
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	fbSystem_Input : FB_System_Input;//システム入力情報管理
+	fbSystem_Output : FB_System_Output;//システム入力情報管理
+	
+	fbMode_ManualAutomatic : FB_Mode_ManualAutomatic;//手動自動モード管理
+	fbSystem_StateTransition : FB_System_StateTransition;//装置状態遷移管理
+	fbSystem_StateManagement : FB_System_StateManagement;//装置状態遷移条件管理
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//--------------------------------------
+//	概要：システム管理FB
+//--------------------------------------
+
+//入力管理
+fbSystem_Input();
+
+
+(*モード管理*)
+fbMode_ManualAutomatic
+(
+	i_MA_Mode := fbSystem_Input.o_enMA_Mode,//装置モード状態_手動自動
+	i_State := fbSystem_Input.o_enState,//装置状態
+	i_ManualMode_switch := fbSystem_Input.o_bManualToggle,//操作盤_手動
+	i_AutoMode_switch := fbSystem_Input.o_bAutoToggle//操作盤_自動
+);
+(*全体ユニット状態・フラグ管理*)
+fbSystem_StateManagement();
+
+(*デバイス状態の管理*)
+fbSystem_StateTransition
+(
+	i_State := fbSystem_Input.o_enState,//装置状態
+	i_stState_Event := fbSystem_StateManagement.o_stState_Event//装置状態遷移イベント
+);
+
+//出力管理
+fbSystem_Output
+(
+	i_bManualInterlock := fbMode_ManualAutomatic.o_bManualInterlock,
+	i_enMA_Mode := fbMode_ManualAutomatic.o_MA_Mode,
+	i_bHMI_AutoLamp :=fbMode_ManualAutomatic.o_bHMI_AutoLamp,
+	i_enState := fbSystem_StateTransition.o_State
+);
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

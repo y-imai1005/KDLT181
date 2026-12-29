@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_IAI_Controller" Id="{9e3f1999-56b6-4446-8ec3-6d757f226843}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_IAI_Controller
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	o_uiPos : UINT;//IAIポジション指定
+	o_bServoOn : BOOL;//IAIサーボON
+	o_bAlarmReset : BOOL;//IAIアラームリセット
+	o_bStart : BOOL;//IAI移動開始
+END_VAR
+VAR
+	bHomeReturn : BOOL;//IAI原点復帰
+	bStop : BOOL;//IAI一時停止
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//------------------------------
+//IAIの動作を管理する
+//------------------------------
+
+
+]]></ST>
+    </Implementation>
+    <Method Name="METH_AlarmReset" Id="{6423f558-0f8a-447f-a897-26e75eb8f39e}">
+      <Declaration><![CDATA[METHOD METH_AlarmReset : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+o_bAlarmReset := True;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="METH_Start" Id="{f00d8ce9-9268-42c2-b247-6b406663c21a}">
+      <Declaration><![CDATA[METHOD METH_Start : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+o_bStart := True;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="METH_Start_reset" Id="{6340b44b-b479-4e68-bde8-163a7f39745d}">
+      <Declaration><![CDATA[METHOD METH_Start_reset : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+bStart := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

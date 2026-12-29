@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_System_StateTransition" Id="{cc71fbe7-b116-45ff-97eb-4dbeadfbdd54}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_System_StateTransition
+VAR_IN_OUT
+END_VAR
+VAR_INPUT
+	i_State : EN_All_State;
+	i_stState_Event : ST_State_Event;
+	
+END_VAR
+VAR_OUTPUT
+	o_State : EN_All_State;
+END_VAR
+
+VAR
+	State: EN_ALL_STATE;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	概要：装置状態管理管理FB
+	内容：装置の状態を管理
+*)
+
+
+State := i_State;
+CASE State OF
+	EN_All_State.Init:
+	    IF i_stState_Event.E2 THEN
+            State := EN_All_State.Wait;
+        END_IF
+		
+	EN_All_State.Wait:
+        IF i_stState_Event.E0 THEN
+            State := EN_All_State.EmergencyError;
+        ELSIF i_stState_Event.E1 THEN
+            State := EN_All_State.Error;
+        ELSIF i_stState_Event.E3 THEN
+            State := EN_All_State.Run;
+        END_IF
+		
+		
+    EN_All_State.Run:
+        IF i_stState_Event.E0 THEN
+            State := EN_All_State.EmergencyError;
+        ELSIF i_stState_Event.E4 THEN
+            State := EN_All_State.Wait;
+        END_IF
+		
+    EN_All_State.Error:
+        IF i_stState_Event.E0 THEN
+            State := EN_All_State.EmergencyError;
+        ELSIF i_stState_Event.E5 THEN
+            State := EN_All_State.Wait;
+        END_IF
+		
+    EN_All_State.EmergencyError:
+        IF i_stState_Event.E5 THEN
+            State := EN_All_State.Init;
+        END_IF
+END_CASE
+
+
+o_State := State;
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

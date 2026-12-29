@@ -1,0 +1,92 @@
+@startuml sequence_diagram
+
+title [DES-XXX] モード変更シーケンス
+
+participant HMI
+participant App
+participant TwinCAT
+
+note over HMI,TwinCAT
+
+REQ=REQ-001
+FUNC=FUNC-001
+概要=モード変更
+
+end note
+
+HMI -> App : 要求=ModeChange(AUTO)
+
+activate App
+
+App -> TwinCAT : 要求=g_mode=AUTO
+
+activate TwinCAT
+
+alt 条件=ADS成功
+
+    TwinCAT --> App : 応答=ACK
+
+    App --> HMI : 通知=Complete
+
+else 条件=ADS失敗
+
+    TwinCAT --> App : 応答=ERROR
+
+    App --> HMI : 通知=Alarm
+
+end
+
+loop 条件=g_cycle_complete=FALSE
+
+    App -> TwinCAT : 要求=Read(g_cycle_complete)
+
+    TwinCAT --> App : 応答=FALSE
+
+end
+
+App -> TwinCAT : 要求=Read(g_cycle_complete)
+
+TwinCAT --> App : 応答=TRUE
+
+App --> HMI : 通知=CycleComplete
+
+opt 条件=AutoMode
+
+    App -> TwinCAT : 要求=g_auto_mode=TRUE
+
+    TwinCAT --> App : 応答=ACK
+
+end
+
+par 処理=ログ保存
+
+    App -> App : SaveLog()
+
+else 処理=画面更新
+
+    App -> HMI : RefreshScreen()
+
+end
+
+break 条件=異常発生
+
+    TwinCAT --> App : 通知=Alarm(E001)
+
+    App --> HMI : 通知=AlarmDisplay
+
+end
+
+note over App,TwinCAT
+
+FB=FB_ModeManager
+入力=g_mode
+出力=g_mode_ack
+
+備考=モード変更中は運転禁止
+
+end note
+
+deactivate TwinCAT
+deactivate App
+
+@enduml

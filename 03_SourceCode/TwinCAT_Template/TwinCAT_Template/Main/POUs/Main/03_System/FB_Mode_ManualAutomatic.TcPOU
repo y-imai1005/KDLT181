@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Mode_ManualAutomatic" Id="{6ef0beef-4ed3-423e-96f2-79352e9f671b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Mode_ManualAutomatic
+VAR_IN_OUT
+END_VAR
+VAR_INPUT
+	i_State : EN_All_State;
+	i_ManualMode_switch : BOOL;//手動モード切り替えスイッチ
+	i_AutoMode_switch : BOOL;//自動モード切り替えスイッチ
+	i_MA_Mode : EN_MA_Mode;
+END_VAR
+VAR_OUTPUT
+	o_bManualInterlock : BOOL;//手動インターロック
+	o_bHMI_AutoLamp: BOOL;//自動モード確認ランプ
+	o_MA_Mode : EN_MA_Mode;
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	題名：手動/自動モード切替
+	内容：手動モードと自動モードの切り替えを管理
+*)
+
+(*
+	モード切替の条件の管理
+*)
+//自動モード→手動モード
+IF i_MA_Mode = EN_MA_Mode.Auto THEN
+	
+	(*自動モード確認ランプ*)
+	o_bHMI_AutoLamp := TRUE;
+    (*手動モードへの切り替え条件*)
+    IF i_ManualMode_switch AND NOT i_AutoMode_switch //手動モード切り替えスイッチが押されたとき
+	THEN
+        o_MA_Mode := EN_MA_Mode.Manual;//手動モードに切り替える
+    END_IF
+	
+//手動モード→自動モード
+ELSIF i_MA_Mode = EN_MA_Mode.Manual THEN
+	(*自動モード確認ランプ*)
+	o_bHMI_AutoLamp := FALSE;
+    (*自動モードへの切り替え条件*)
+	//自動モード切り替えスイッチが押されたとき
+    IF i_AutoMode_switch AND NOT i_ManualMode_switch
+	THEN
+        o_MA_Mode := EN_MA_Mode.Auto;//自動モードに切り替える
+    END_IF
+	
+END_IF
+
+	(*手動操作時のインターロック*)
+	o_bManualInterlock := (o_MA_Mode = EN_MA_Mode.Manual)//手動モード
+								AND NOT (i_State = EN_All_State.Run) //起動状態でない
+								AND NOT (i_State = EN_All_State.EmergencyError);//非常停止状態でない
+								
+								
+								
+								
+								]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

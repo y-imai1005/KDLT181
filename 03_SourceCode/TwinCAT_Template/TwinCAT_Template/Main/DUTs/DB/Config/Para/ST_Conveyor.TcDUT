@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_Conveyor" Id="{ebadc443-3644-4789-b93f-e81540923e9d}">
+    <Declaration><![CDATA[TYPE ST_Conveyor :
+STRUCT
+    OnOff : BOOL;
+    Speed : INT;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

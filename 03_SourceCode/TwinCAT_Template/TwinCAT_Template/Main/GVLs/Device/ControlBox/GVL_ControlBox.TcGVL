@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_ControlBox" Id="{52c9893b-8c8c-47ea-947b-6840c3e657e9}">
+    <Declaration><![CDATA[//{attribute 'qualified_only'}
+VAR_GLOBAL
+		(*操作盤*)
+	g_ControlBox_AutoStartButton : BOOL;//原点復帰ボタン
+	g_ControlBox_RunStart : BOOL ;//自動起動ボタン
+	g_ControlBox_ErrorReset : BOOL ;//異常リセットボタン
+	g_ControlBox_CycleStop : BOOL ;//サイクル停止ボタン	
+	g_ControlBox_AutoToggle : BOOL;//操作盤_自動トグル
+	g_ControlBox_ManualToggle : BOOL;//操作盤_手動トグル
+	g_ControlBox_AutoEnable : BOOL ;//自動イネーブル
+	g_ControlBox_OperationReady : BOOL ;//運転準備
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

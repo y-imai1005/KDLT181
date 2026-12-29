@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_System_StateManagement" Id="{7336cd00-7d77-4631-bc1b-1e6b5aa2c03b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_System_StateManagement
+VAR_INPUT
+	inAutoRunBotton : BOOL;
+	State : EN_All_State; 
+	MA_Mode : EN_MA_Mode;
+END_VAR
+VAR_OUTPUT
+	o_stState_Event : ST_State_Event;
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	概要：全体ユニット状態・フラグ管理FB
+	内容：装置全てのユニットの状態を一括管理
+*)
+//------------------------------------------------------
+(*全ユニット状態管理*)
+//------------------------------------------------------
+(*状態遷移フラグ管理*)
+//o_stState_Event.E0 := ;//非常停止
+//o_stState_Event.E1 := ;//E1
+//o_stState_Event.E2 := ;//E2
+//o_stState_Event.E3 := ;//E3
+//o_stState_Event.E4 := ;//E4
+//o_stState_Event.E5 := ;//E5
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,74 @@
+@startuml software_architecture
+
+title [DES-XXX] ソフトウェア構成図
+
+package "Main" {
+
+    [MAIN]
+
+}
+
+package "共通機能" {
+
+    [FB_StateManager]
+    [FB_IOManager]
+    [FB_AlarmManager]
+
+}
+
+package "装置機能" {
+
+    [FB_Load]
+    [FB_Unload]
+
+}
+
+MAIN --> FB_StateManager
+MAIN --> FB_IOManager
+MAIN --> FB_AlarmManager
+
+MAIN --> FB_Load
+MAIN --> FB_Unload
+
+FB_Load --> FB_StateManager
+FB_Load --> FB_AlarmManager
+
+FB_Unload --> FB_StateManager
+FB_Unload --> FB_AlarmManager
+
+note right of FB_StateManager
+
+種別=共通機能
+役割=状態管理
+
+end note
+
+note right of FB_IOManager
+
+種別=共通機能
+役割=IO管理
+
+end note
+
+note right of FB_AlarmManager
+
+種別=共通機能
+役割=異常管理
+
+end note
+
+note right of FB_Load
+
+種別=装置機能
+役割=投入処理
+
+end note
+
+note right of FB_Unload
+
+種別=装置機能
+役割=排出処理
+
+end note
+
+@enduml

@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_JsonFile_Para" Id="{68db3b8f-ed7c-4a7e-9ab3-b80755ba9c40}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_JsonFile_Para
+VAR_INPUT
+	inbExecute : BOOL;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+    fbOpen  : FB_FileOpen;
+    fbRead  : FB_FileRead;
+    fbClose : FB_FileClose;
+
+    hFile : UINT;
+
+    sJson : STRING(1024);
+
+    bLoad : BOOL;
+
+    eStep : INT;
+	bRead: BOOL;
+	
+    fbJsonDataType : FB_JsonReadWriteDataType;
+
+    stConveyor : ST_Conveyor;
+
+    bResult : BOOL;
+
+	bpreLoad: BOOL;
+	bClose: BOOL;
+	step: INT;
+	TimerOut : TON ;
+	bError : BOOL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//JsonFileをソリューション実行フォルダに置く
+//\3.1\Boot\config
+//実装者のソリューション実行フォルダは以下
+//C:\ProgramData\Beckhoff\TwinCAT\3.1\Runtimes\UmRT_Default\3.1\Boot\config
+
+//Step管理
+CASE step OF
+	0://input変数の読み取り
+			bLoad := FALSE;
+			bRead := FALSE;
+			bClose := FALSE;
+		IF inbExecute THEN
+			bLoad := inbExecute;
+			bError := FALSE;
+			step := step + 1;
+		END_IF
+	1://Jsonファイルオープン
+		TimerOut(IN:= TRUE,PT := T#3S);
+		IF fbOpen.hFile <> 0 THEN
+			TimerOut(IN := FALSE);
+			hFile := fbOpen.hFile;
+			bLoad := FALSE;
+			bRead := TRUE;
+			step := step + 1;
+		ELSIF TimerOut.Q THEN
+			//ファイル読み取りエラー
+			TimerOut(IN := FALSE);
+			bError := TRUE;
+			step := 0;
+		END_IF
+		
+	2://Jsonファイル閉じる
+		bRead := FALSE;
+		bClose := TRUE;
+		step := 99;
+	99:
+		IF NOT inbExecute THEN
+			hFile := 0;
+			step := 0;
+		END_IF
+	
+END_CASE
+
+//---------------------------
+//Jsonファイルオープン
+//---------------------------
+fbOpen(
+    sNetId := '',
+    sPathName := 'Config\Parameter.json',
+    nMode := FOPEN_MODEREAD,
+    ePath := PATH_BOOTPATH,
+    bExecute := bLoad
+);
+
+//---------------------------
+//Jsonファイル読み取り「
+//---------------------------
+fbRead(
+    sNetId := '',
+    hFile := hFile,
+    pReadBuff := ADR(sJson),
+    cbReadLen := SIZEOF(sJson)-1,
+    bExecute := bRead
+);
+
+
+//---------------------------
+//Jsonファイルの値を変数に書き込み
+//---------------------------
+bResult := fbJsonDataType.SetSymbolFromJson(
+    sJson,
+    'ST_Config',
+    SIZEOF(g_stConfig),
+    ADR(g_stConfig)
+);
+
+
+//---------------------------
+//Jsonファイル閉じる
+//---------------------------
+fbClose(
+    sNetId := '',
+    hFile := hFile,
+    bExecute := bClose
+);
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

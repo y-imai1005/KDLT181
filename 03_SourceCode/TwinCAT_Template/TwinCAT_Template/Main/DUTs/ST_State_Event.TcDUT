@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_State_Event" Id="{5ae14cb5-a53d-498a-8a3a-22434939a841}">
+    <Declaration><![CDATA[(*
+	装置全体状態の列挙型
+*)
+TYPE ST_State_Event :
+STRUCT
+    E0 : BOOL;// 非常停止
+    E1 : BOOL;// エラー
+    E2 : BOOL;// 安全回路起動
+    E3 : BOOL;// 自動起動開始
+    E4 : BOOL;// サイクル停止(エラー時のサイクル停止も含む)
+    E5 : BOOL;// 異常リセット
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

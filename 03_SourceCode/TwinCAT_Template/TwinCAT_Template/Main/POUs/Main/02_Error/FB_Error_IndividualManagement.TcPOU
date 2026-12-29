@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Error_IndividualManagement" Id="{b63923a1-907d-4a1b-b996-a33995403b67}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Error_IndividualManagement
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//----------------------------------------
+//個別のエラー管理
+//----------------------------------------
+
+
+
+//----------------------------------------
+//即停止異常
+//----------------------------------------
+(*セーフティ管理*)
+
+//----------------------------------------
+//通常異常
+//----------------------------------------
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_AllUnits_ErrorManagement" Id="{3822a4b9-ba05-444f-8fa4-efba6ff6a612}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_AllUnits_ErrorManagement
+VAR_INPUT
+	ErrorResetCommand : BOOL;//異常リセットのコマンド
+END_VAR
+VAR_OUTPUT
+	o_bEmergencyError_detected : BOOL;
+	o_bError_detected : BOOL;
+	o_bAlarm_detected : BOOL;
+	o_bSAlarm_detected: BOOL;
+	//bUndefined_detected : BOOL;
+END_VAR
+VAR
+	i_EmergencyError : DINT ;//非常停止異常カウント変数
+	i_Error : DINT ;//通常異常カウント変数
+	i_Alarm: DINT;//警報カウント変数
+	//i_Undefined : DINT;//未定義カウント変数
+	ResetTrgLoopcount: INT;
+	Error_Trg: INT;
+	ResetARRAYLoopcount: DINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//初期化
+o_bEmergencyError_detected := FALSE;
+o_bError_detected := FALSE;
+o_bAlarm_detected := FALSE;
+
+
+//---エラー検知フラグ処理--//
+//非常停止異常検知
+FOR i_EmergencyError := LOWER_BOUND(g_Error,1) TO UPPER_BOUND(g_Error,1) DO
+    IF g_Error[i_EmergencyError] THEN
+		IF g_ErrorList[i_EmergencyError].sType = ImmediateStop THEN
+       		o_bEmergencyError_detected := TRUE;
+		ELSIF g_ErrorList[i_EmergencyError].sType = commonError THEN
+       		o_bError_detected := TRUE;
+		ELSIF g_ErrorList[i_EmergencyError].sType = alarm THEN
+       		o_bAlarm_detected := TRUE;
+		ELSIF g_ErrorList[i_EmergencyError].sType = Salarm THEN
+			o_bSAlarm_detected := TRUE;
+			o_bAlarm_detected := TRUE;
+		//ELSIF g_ErrorList[i_Undefined].sType = undefined THEN
+       		//bUndefined_detected := TRUE;
+    	END_IF
+		IF o_bEmergencyError_detected AND o_bError_detected AND o_bAlarm_detected THEN
+			EXIT;
+		END_IF
+	END_IF
+END_FOR
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

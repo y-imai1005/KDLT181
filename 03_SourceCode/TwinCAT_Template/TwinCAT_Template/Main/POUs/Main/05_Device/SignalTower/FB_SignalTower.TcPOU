@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_SignalTower" Id="{8413b399-9d98-476e-9248-1093db30bedd}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_SignalTower
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	fbSignalTower_Input : FB_SignalTower_Input;
+	fbSignalTowerManagement : FB_SignalTowerManagement;
+	fbBuzzerManagement : FB_BuzzerManagement;
+	fbSignalTower_Output : FB_SignalTower_Output;
+	
+	bSignalTower_LightUpFlug_Green: BOOL;
+	bSignalTower_LightUpFlug_Red: BOOL;
+	bSignalTower_LightFlashingFlug_Red: BOOL;
+	bSignalTower_LightFlashingFlug_Yellow: BOOL;
+	bSignalTower_LightUpFlug_Yellow: BOOL;
+	bSignalTower_LightFlashingFlug_Green: BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+//Input変数
+fbSignalTower_Input();
+
+//シグナルタワー点灯条件
+	bSignalTower_LightUpFlug_Green := FALSE;//シグナルタワー_緑点灯条件
+	bSignalTower_LightFlashingFlug_Green := FALSE;//シグナルタワー_緑点滅条件
+	bSignalTower_LightUpFlug_Yellow := FALSE;//シグナルタワー_黄色点灯条件
+	bSignalTower_LightFlashingFlug_Yellow := FALSE;//シグナルタワー_黄色点滅条件
+	bSignalTower_LightUpFlug_Red := FALSE;//シグナルタワー_赤点灯条件
+	bSignalTower_LightFlashingFlug_Red := FALSE;//シグナルタワー_赤点滅条件
+
+//シグナルタワー管理
+fbSignalTowerManagement
+(
+	i_bSafetyconditions := TRUE,//安全条件
+	i_bGreenLight := bSignalTower_LightUpFlug_Green ,//緑点灯条件
+	i_bGreenBlink := bSignalTower_LightFlashingFlug_Green,//緑点滅条件
+	i_bYellowLight := bSignalTower_LightUpFlug_Yellow,//黄色点灯条件
+	i_bYellowBlink :=bSignalTower_LightFlashingFlug_Yellow,//黄色滅条件
+	i_bRedLight := bSignalTower_LightUpFlug_Red,//赤色点灯条件
+	i_bRedBlink :=bSignalTower_LightFlashingFlug_Red//赤色滅条件
+);
+
+//ブザー管理
+fbBuzzerManagement
+(
+	i_bSafetyconditions :=  TRUE,//安全条件
+	i_bDeviceStatus_Error := FALSE,//装置異常状態
+	i_bBuzzerCancel_Flag := FALSE,//ブザー解除条件
+	i_bAutomaticMode_StartCondition := FALSE,//運転準備完了状態
+	i_bAutomaticOperation_Start_Button := FALSE//自動運転開始ボタン
+);
+
+//Output変数
+fbSignalTower_Output
+(	
+	i_bSignalTower_Green := fbSignalTowerManagement.o_bSignalTower_Green,
+	i_bSignalTower_Yellow := fbSignalTowerManagement.o_bSignalTower_Yellow,
+	i_bSignalTower_Red := fbSignalTowerManagement.o_bSignalTower_Red,
+	i_bBuzzer_flag := fbBuzzerManagement.o_bBuzzer_flag
+);
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,120 @@
+@startuml cycle_diagram
+
+title [DES-XXX] 搬送サイクル歩進図
+
+'==================================================
+' 開始条件
+'==================================================
+
+state "開始条件" as StartCond {
+
+    [*] --> C1
+
+    state C1
+    C1 : 名称: ワーク有り
+    C1 : 遷移条件:
+    C1 : 備考: ワーク検出センサON
+
+    C1 --> C2
+
+    state C2
+    C2 : 名称: シリンダ後退完了
+    C2 : 遷移条件:
+    C2 : 備考: 原点位置確認
+
+    C2 --> [*]
+
+}
+
+'==================================================
+' サイクル本体
+'==================================================
+
+state "搬送サイクル" as Cycle {
+
+    [*] --> STEP00
+
+    state STEP00
+    STEP00 : 名称: 待機
+    STEP00 : 遷移条件: x_start
+    STEP00 : 備考: サイクル開始待ち
+
+    STEP00 --> STEP10 : x_start
+
+    state STEP10
+    STEP10 : 名称: ワーク確認
+    STEP10 : 遷移条件: x_work_exist
+    STEP10 : 備考: ワーク有無判定
+
+    STEP10 --> STEP20 : x_work_exist
+
+    state STEP20
+    STEP20 : 名称: シリンダ前進
+    STEP20 : 遷移条件:
+    STEP20 : 出力: y_cylinder_fwd
+    STEP20 : 備考: 前進タイムアウト監視
+    STEP20 : 分岐1: STEP30 ← x_forward_ok
+    STEP20 : 分岐2: STEP90 ← x_timeout
+
+    STEP20 --> STEP30 : x_forward_ok
+    STEP20 --> STEP90 : x_timeout
+
+    state STEP30
+    STEP30 : 名称: 完了確認
+    STEP30 : 遷移条件:
+    STEP30 : 備考: 処理結果判定
+    STEP30 : 分岐1: STEP40 ← x_process_ok
+    STEP30 : 分岐2: STEP90 ← x_process_ng
+
+    STEP30 --> STEP40 : x_process_ok
+    STEP30 --> STEP90 : x_process_ng
+
+    state STEP40
+    STEP40 : 名称: 搬送完了
+    STEP40 : 遷移条件:
+    STEP40 : 出力: g_cycle_complete
+    STEP40 : 備考: サイクル回数により分岐
+    STEP40 : 分岐1: STEP00 ← 繰返し条件成立
+    STEP40 : 分岐2: STEP50 ← 終了条件成立
+
+    STEP40 --> STEP00 : repeat
+    STEP40 --> STEP50 : finish
+
+    state STEP50
+    STEP50 : 名称: サイクル終了
+    STEP50 : 遷移条件:
+    STEP50 : 備考: 正常終了
+
+    STEP50 --> [*]
+
+    state STEP90
+    STEP90 : 名称: 異常処理
+    STEP90 : 遷移条件:
+    STEP90 : 出力: g_alarm
+    STEP90 : 異常コード: ALM-001
+    STEP90 : 備考: アラーム発報
+
+    STEP90 --> [*]
+
+}
+
+'==================================================
+' 完了信号
+'==================================================
+
+state "完了信号" as Complete {
+
+    [*] --> END
+
+    state END
+    END : 名称: サイクル完了通知
+    END : 遷移条件:
+    END : 出力: g_cycle_complete
+    END : 備考: 外部サイクルへ完了通知
+
+}
+
+StartCond --> Cycle
+Cycle --> Complete
+
+@enduml

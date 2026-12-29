@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+  <DUT Name="EN_ErrorType" Id="{23ba6f00-51f1-42a1-b546-20253fff0eec}">
+    <Declaration><![CDATA[//{attribute 'qualified_only'}
+//{attribute 'strict'}
+//{attribute 'to_string'}
+TYPE EN_ErrorType :
+(
+	undefined := 0,//未定義
+	ImmediateStop := 1,//即停止
+	commonError := 2,//通常異常
+	alarm := 3,//警報
+	Salarm := 4//特別警報
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

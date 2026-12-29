@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.21.20" creationDateTime="2026-09-01T15:38:38.8633457" />
+  <contentHeader name="Main" modificationDateTime="2026-09-01T15:38:38.8678794">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_IAI_Controller" pouType="functionBlock">
+        <interface>
+          <outputVars>
+            <variable name="o_uiPos">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAIポジション指定</xhtml>
+              </documentation>
+            </variable>
+            <variable name="o_bServoOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAIサーボON</xhtml>
+              </documentation>
+            </variable>
+            <variable name="o_bAlarmReset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAIアラームリセット</xhtml>
+              </documentation>
+            </variable>
+            <variable name="o_bStart">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAI移動開始</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_IAI_Controller
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	o_uiPos : UINT;//IAIポジション指定
+	o_bServoOn : BOOL;//IAIサーボON
+	o_bAlarmReset : BOOL;//IAIアラームリセット
+	o_bStart : BOOL;//IAI移動開始
+END_VAR
+VAR
+	bHomeReturn : BOOL;//IAI原点復帰
+	bStop : BOOL;//IAI一時停止
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+          <localVars>
+            <variable name="bHomeReturn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAI原点復帰</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bStop">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IAI一時停止</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_IAI_Controller
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	o_uiPos : UINT;//IAIポジション指定
+	o_bServoOn : BOOL;//IAIサーボON
+	o_bAlarmReset : BOOL;//IAIアラームリセット
+	o_bStart : BOOL;//IAI移動開始
+END_VAR
+VAR
+	bHomeReturn : BOOL;//IAI原点復帰
+	bStop : BOOL;//IAI一時停止
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+//------------------------------
+//IAIの動作を管理する
+//------------------------------
+
+
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="METH_AlarmReset" ObjectId="6423f558-0f8a-447f-a897-26e75eb8f39e">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">
+o_bAlarmReset := True;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD METH_AlarmReset : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="METH_Start" ObjectId="f00d8ce9-9268-42c2-b247-6b406663c21a">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">
+o_bStart := True;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD METH_Start : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="METH_Start_reset" ObjectId="6340b44b-b479-4e68-bde8-163a7f39745d">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">
+bStart := FALSE;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD METH_Start_reset : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_IAI_Controller
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	o_uiPos : UINT;//IAIポジション指定
+	o_bServoOn : BOOL;//IAIサーボON
+	o_bAlarmReset : BOOL;//IAIアラームリセット
+	o_bStart : BOOL;//IAI移動開始
+END_VAR
+VAR
+	bHomeReturn : BOOL;//IAI原点復帰
+	bStop : BOOL;//IAI一時停止
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>9e3f1999-56b6-4446-8ec3-6d757f226843</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="FB_IAI_Controller" ObjectId="9e3f1999-56b6-4446-8ec3-6d757f226843">
+          <Object Name="METH_AlarmReset" ObjectId="6423f558-0f8a-447f-a897-26e75eb8f39e" />
+          <Object Name="METH_Start" ObjectId="f00d8ce9-9268-42c2-b247-6b406663c21a" />
+          <Object Name="METH_Start_reset" ObjectId="6340b44b-b479-4e68-bde8-163a7f39745d" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

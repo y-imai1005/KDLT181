@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="EN_All_State" Id="{aadb1d6c-1221-4e63-8091-86a5810a5b74}">
+    <Declaration><![CDATA[(*
+	装置全体状態の列挙型
+*)
+TYPE EN_All_State :
+(
+    Init,//起動時の状態
+    Wait,//原点復帰待ち、手動モード
+    Run,//自動モード起動中
+    Error,//異常状態
+	EmergencyError//非常停止状態
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

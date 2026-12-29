@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Device" Id="{e37c1897-4dfa-4626-9bb7-48c361efaabc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Device
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	fbSignalTower : FB_SignalTower;//シグナルタワー管理
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+fbSignalTower();//シグナルタワー管理]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

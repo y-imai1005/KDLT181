@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_BuzzerManagement" Id="{3925b50d-f850-4015-901b-d7b0e1d93e75}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_BuzzerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//装置状態
+	i_bDeviceStatus_Error :BOOL;//装置異常状態
+	
+	i_bBuzzerCancel_Flag : BOOL;//ブザー解除条件
+	i_bAutomaticMode_StartCondition : BOOL;//自動運転起動条件
+	i_bAutomaticOperation_Start_Button : BOOL;//自動運転開始ボタン
+END_VAR
+VAR_OUTPUT
+	o_bBuzzer_flag : BOOL;//ブザーフラグ
+END_VAR
+VAR
+	BuzzerTimer_function : TON;//点滅時間のタイマー
+	BuzzerFlag : BOOL;//ブザー点滅フラグ
+	Buzzerflag_Hold: BOOL;//ブザーフラグ内部保持変数
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	題名：FB_ブザー設定
+	内容：ブザーに関する設定の管理
+*)
+
+(*
+	ブザー間隔時間設定
+*)
+
+//0.1秒ごとにTrueになるタイマー関数
+BuzzerTimer_function(IN := TRUE, PT := T#0.1S);
+IF BuzzerTimer_function.Q THEN
+	//論理を反転させる
+	BuzzerFlag := NOT BuzzerFlag;
+    BuzzerTimer_function(IN := FALSE);        // タイマーをリセット
+END_IF
+
+
+(*
+	ブザー処理
+*)
+
+BuzzerFlag := TRUE;//ブザー点滅なし、常時ON
+
+IF i_bSafetyconditions THEN
+	(*異常状態ブザー*)
+	IF i_bDeviceStatus_Error AND NOT i_bBuzzerCancel_Flag //異常状態の時、ブザー解除するまでブザーを鳴らす
+	AND NOT Buzzerflag_Hold//一度もそのエラーでブザーリセットしていないとき
+	THEN
+		o_bBuzzer_flag := TRUE;
+		Buzzerflag_Hold := FALSE;
+	ELSIF i_bDeviceStatus_Error AND (i_bBuzzerCancel_Flag OR Buzzerflag_Hold) THEN//一度そのエラーでブザーリセットした後、ブザーが鳴らない状態で保持する
+		o_bBuzzer_flag := FALSE;
+		Buzzerflag_Hold := TRUE;
+	(*装置起動中ブザー*)
+	ELSIF i_bAutomaticOperation_Start_Button AND i_bAutomaticMode_StartCondition  AND BuzzerFlag THEN//自動運転起動指令の間ブザーを鳴らす（鳴らす間隔は0.1秒）
+		o_bBuzzer_flag := TRUE;
+		Buzzerflag_Hold := FALSE;
+	ELSE
+		o_bBuzzer_flag := FALSE;
+		Buzzerflag_Hold := FALSE;
+	END_IF
+ELSE
+	o_bBuzzer_flag := FALSE;
+	Buzzerflag_Hold := FALSE;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

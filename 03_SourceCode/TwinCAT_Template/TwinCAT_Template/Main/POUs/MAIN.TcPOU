@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN" Id="{458fa20e-2c87-4004-b1f8-b979bbfe39aa}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	Input : FB_Input;
+	Error : FB_Error;
+	System : FB_System;
+	Device : FB_Device;
+	Sequence : FB_Sequence;
+	DB : FB_DB;
+	HMI : FB_HMI;
+	Other : FB_Other;
+	Output : FB_Output;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	MainPRG
+	毎周期サイクル処理が行われる
+*)
+
+Input();//InputFB呼び出し
+
+Error();//ErrorFB呼び出し
+System();//SystemFB呼び出し
+Device();//DeviceFB呼び出し
+Sequence();//SequenceFB呼び出し
+DB();//DBFB呼び出し
+HMI();//HMIFB呼び出し
+
+Other();//その他機能FB
+
+Output();//OutputFB呼び出し
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

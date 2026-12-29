@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_System_Input" Id="{dd2b2815-88d9-4bb7-bf5a-370b9b09e32d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_System_Input
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	o_enMA_Mode: EN_MA_Mode;//装置モード状態_手動自動
+	o_enState: EN_All_State;//装置状態
+	o_bAutoToggle : BOOL;//操作盤_自動トグル
+	o_bManualToggle : BOOL;//操作盤_手動トグル
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//--------------------------
+//システムドメインへの入力情報管理
+//基本この関数内のみグローバル変数の許可
+//--------------------------
+
+	o_enState := g_EN_All_State;//装置状態
+	o_enMA_Mode := g_EN_MA_Mode;//装置モード状態_手動自動
+	//o_bAutoToggle := g_ControlBox_AutoToggle;//操作盤_自動トグル
+	//o_bManualToggle := g_ControlBox_ManualToggle;//操作盤_手動トグル
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

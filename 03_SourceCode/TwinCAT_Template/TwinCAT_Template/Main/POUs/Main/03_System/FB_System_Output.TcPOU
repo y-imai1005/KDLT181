@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_System_Output" Id="{10ce4b88-00f5-4697-9fdb-f8ca2d55da6f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_System_Output
+VAR_INPUT
+	i_bManualInterlock : BOOL;//手動インターロック
+	i_bHMI_AutoLamp: BOOL;//自動モード確認ランプ
+	i_enMA_Mode : EN_MA_Mode;//手動自動モード
+	i_enState: EN_All_State;//装置状態
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//--------------------------
+//システムドメインへの出力情報管理
+//基本この関数内のみグローバル変数の許可
+//--------------------------
+
+	g_System_bMAmode_ManualInterlock :=i_bManualInterlock;//手動インターロック
+	g_EN_MA_Mode := i_enMA_Mode;//手動自動モード
+//	:= i_bHMI_AutoLamp;//自動モード確認ランプ
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

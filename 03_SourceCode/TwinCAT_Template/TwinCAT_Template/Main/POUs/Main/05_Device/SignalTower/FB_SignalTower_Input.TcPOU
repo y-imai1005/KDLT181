@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_SignalTower_Input" Id="{914fb2cd-a05c-495c-b475-688b93af5803}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_SignalTower_Input
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+VAR_OUTPUT
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+//Input変数
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

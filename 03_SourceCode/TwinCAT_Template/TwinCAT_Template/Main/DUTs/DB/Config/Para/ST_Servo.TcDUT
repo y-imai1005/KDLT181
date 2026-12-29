@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_Servo" Id="{7c0ef664-fb57-42e8-b841-f3f47d5d96a3}">
+    <Declaration><![CDATA[TYPE ST_Servo :
+STRUCT
+    Speed : INT;
+    Accel : INT;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

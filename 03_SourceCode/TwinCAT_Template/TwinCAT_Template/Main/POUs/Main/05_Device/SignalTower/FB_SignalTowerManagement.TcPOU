@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_SignalTowerManagement" Id="{58f8adb3-d430-4280-8c5e-955172f09a2b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_SignalTowerManagement
+VAR_INPUT
+	i_bSafetyconditions :BOOL;//安全条件
+	//点灯条件
+	i_bGreenLight :BOOL;//緑点灯条件
+	i_bGreenBlink :BOOL;//緑点滅条件
+	i_bYellowLight :BOOL;//黄色点灯条件
+	i_bYellowBlink :BOOL;//黄色滅条件
+	i_bRedLight :BOOL;//赤色点灯条件
+	i_bRedBlink :BOOL;//赤色滅条件
+	
+END_VAR
+VAR_OUTPUT
+	o_bSignalTower_Green :BOOL;//シグナルランプ緑
+	o_bSignalTower_Yellow :BOOL;//シグナルランプ黄
+	o_bSignalTower_Red :BOOL;//シグナルランプ赤	
+END_VAR
+VAR
+	PulseTimer_function : TON;//点滅時間のタイマー
+	PulseFlag : BOOL;//シグナルタワー点滅フラグ
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(*
+	題名：FB_シグナルタワー設定
+	内容：シグナルタワー表示に関する設定の管理
+*)
+
+(*
+	シグナルタワー点滅時間
+*)
+//１秒経つとTrueになるタイマー関数
+PulseTimer_function(IN := TRUE, PT := T#1S);
+IF PulseTimer_function.Q THEN
+	//論理を反転させる
+	PulseFlag := NOT PulseFlag;
+    PulseTimer_function(IN := FALSE); // タイマーをリセット
+END_IF
+
+(*
+	シグナルタワー点灯/点滅処理
+*)
+IF i_bSafetyconditions THEN
+	//緑点灯
+	IF i_bGreenLight AND NOT i_bGreenBlink THEN
+		o_bSignalTower_Green := TRUE;
+	//緑点滅_1秒ごとに点滅
+	ELSIF i_bGreenBlink AND PulseFlag	THEN
+		o_bSignalTower_Green := TRUE;
+	ELSE
+		o_bSignalTower_Green := FALSE;
+	END_IF
+	
+	//黄色点灯
+	IF i_bYellowLight AND NOT i_bYellowBlink THEN
+		o_bSignalTower_Yellow := TRUE;		
+	//黄色点滅_1秒ごとに点滅
+	ELSIF i_bYellowBlink AND PulseFlag THEN
+		o_bSignalTower_Yellow := TRUE;
+	ELSE
+		o_bSignalTower_Yellow := FALSE;
+	END_IF
+
+	//赤色点灯
+	IF i_bRedLight AND NOT i_bRedBlink THEN
+		o_bSignalTower_Red := TRUE;		
+	//赤色点滅_1秒ごとに点滅
+	ELSIF i_bRedBlink AND PulseFlag THEN
+		o_bSignalTower_Red := TRUE;
+	ELSE
+		o_bSignalTower_Red := FALSE;
+	END_IF
+	
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

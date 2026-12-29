@@ -1,0 +1,23 @@
+# 改行コードの統一
+# git の中では LF で保存し、作業フォルダには CRLF で取り出す。
+# 各自の git 設定（core.autocrlf）に関係なく、TwinCAT・Visual Studio と同じ CRLF にそろえる。
+* text=auto eol=crlf
+
+# シェルスクリプトは LF のまま（CRLF だと bash で実行できない）
+*.sh text eol=lf
+
+# バイナリ（改行コードを変換しない）
+*.xlsx binary
+*.xlsm binary
+*.xls binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.tpzip binary
+*.tszip binary
+*.tizip binary
+*.compiled-library* binary
+*.compileinfo binary

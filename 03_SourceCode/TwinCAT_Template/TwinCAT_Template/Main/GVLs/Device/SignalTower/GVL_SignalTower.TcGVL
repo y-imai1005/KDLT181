@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_SignalTower" Id="{1c68f55e-ba33-4ba6-b1e6-be9fb3d11682}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	g_OUT_PatrolLight_Green: BOOL;//シグナルタワー緑
+	g_OUT_PatrolLight_Yellow: BOOL;//シグナルタワー黄
+	g_OUT_PatrolLight_Red: BOOL;//シグナルタワー赤
+	g_OUT_PatrolLight_Buzzer : BOOL;//シグナルタワーブザー
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Error" Id="{52daba67-8406-4546-b7a2-a6bbb4fd919b}">
+    <Declaration><![CDATA[(*
+	エラー状態に関わるグローバル変数
+*)
+
+//{attribute 'qualified_only'}
+VAR_GLOBAL PERSISTENT
+	g_Error :ARRAY[0..1000] OF BOOL;//エラーID配列
+	
+	(*異常状態判定ラグ*)
+	g_Error_EmergencyError_detected : BOOL;//非常停止異常検知フラグ
+	g_Error_UsuallyError_detected : BOOL;//異常検知フラグ
+	g_Error_Alarm_detected: BOOL;//警報検知フラグ
+	g_Error_Undefined_detected : BOOL;//未定義検知フラグ
+	g_Error_SAlarm_detected : BOOL;//特別警報検知フラグ
+		
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

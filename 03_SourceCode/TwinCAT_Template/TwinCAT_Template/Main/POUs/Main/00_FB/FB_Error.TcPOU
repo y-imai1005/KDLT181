@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Error" Id="{7b6d089d-9bd3-4123-83c9-ffa12a1bdd3b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Error
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	fbError_IndividualManagement :FB_Error_IndividualManagement;//個別異常管理
+	fb_AllUnits_ErrorManagement : FB_AllUnits_ErrorManagement;//異常管理
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//------------------------------------
+//ERROR管理
+//------------------------------------
+
+//エラーID管理
+
+
+
+(*異常管理*)
+fb_AllUnits_ErrorManagement
+(
+	ErrorResetCommand := g_ControlBox_ErrorReset AND (g_EN_MA_Mode = EN_MA_Mode.Manual)  //異常リセットのコマンド
+);
+g_Error_EmergencyError_detected := fb_AllUnits_ErrorManagement.o_bEmergencyError_detected;
+g_Error_UsuallyError_detected := fb_AllUnits_ErrorManagement.o_bError_detected;
+g_Error_Alarm_detected := fb_AllUnits_ErrorManagement.o_bAlarm_detected;
+g_Error_SAlarm_detected := fb_AllUnits_ErrorManagement.o_bSAlarm_detected;
+//g_Error_Undefined_detected := fb_AllUnits_ErrorManagement.bUndefined_detected;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

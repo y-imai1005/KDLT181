@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Conveyor_Controller" Id="{b9e5e9bd-2995-4cbc-840d-3247e09615a9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Conveyor_Controller
+VAR_INPUT	
+END_VAR
+VAR_OUTPUT
+	oConvRun :BOOL;
+	oConvStop:BOOL;
+	o_sAzModeCommand : INT;
+	o_diAzTargetVelocity : INT;//ターゲットベロシティ
+	o_wAzControlword : INT;//コントロールWord
+	
+END_VAR
+VAR
+	step : INT ;
+	intSpeed : INT;//速度設定
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//intSpeed := 30000;]]></ST>
+    </Implementation>
+    <Property Name="Pspeed" Id="{91e47a88-ed94-412c-953c-c0e3abd55dd4}">
+      <Declaration><![CDATA[PROPERTY Pspeed : INT]]></Declaration>
+      <Get Name="Get" Id="{ec0a7c71-2e07-4f02-ae50-a0aa0ff87dd3}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Pspeed := intSpeed;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{a2790055-45a7-47eb-adc5-a857b06b7a01}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[intSpeed := Pspeed;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="PVset" Id="{5e419eac-5609-43f1-bf5a-59c18da5d815}">
+      <Declaration><![CDATA[METHOD PVset : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+	o_sAzModeCommand     := 3;          // PVモード]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{42ab8632-6f24-4a27-b5cb-35b316a68c67}">
+      <Declaration><![CDATA[METHOD Reset : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+
+	oConvRun := FALSE;
+	//oConvStop:= TRUE;
+	o_sAzModeCommand := 0;
+	o_diAzTargetVelocity := 0;//ターゲットベロシティ
+	o_wAzControlword := 0;//コントロールWord
+	step := 0 ;
+	intSpeed := 0;//速度設定
+	]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{e21e41f4-23b9-49d9-9536-7d1b5eb6c898}">
+      <Declaration><![CDATA[METHOD Run : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[    oConvRun  := TRUE;
+    oConvStop := FALSE;
+	o_diAzTargetVelocity := intSpeed;      // 速度指令
+	]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Set" Id="{42d2bf12-dba0-4150-9496-ea478d03891c}">
+      <Declaration><![CDATA[METHOD Set : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+CASE step OF
+	0:
+		o_wAzControlword := 128;
+		step := 1;
+	1:
+		o_wAzControlword := 6;
+		step := 2;
+	2:
+		o_wAzControlword := 7;
+		step := 3;
+	3:
+		o_wAzControlword := 15;
+		step := 99;
+	99:
+		Set := TRUE;
+	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Stop" Id="{457d333b-7f26-4f5b-a460-bb6e6c3ce617}">
+      <Declaration><![CDATA[METHOD Stop : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[    oConvRun  := FALSE;
+    oConvStop := TRUE;
+	
+    diAzTargetVelocity := 0;      // 速度指令
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
